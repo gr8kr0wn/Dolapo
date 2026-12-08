@@ -91,6 +91,20 @@ button{font:inherit;color:inherit}
 .identity{font-size:15px;color:var(--muted)}
 .identity .name{font-weight:700;color:var(--ink)}
 .handle{text-decoration:none}
+/* Affiliate badge: Mojo flips to Ridima like a clock digit (plays for everyone, so !important beats the reduced-motion reset) */
+.aff{--s:18px;position:relative;display:inline-block;width:var(--s);height:var(--s);margin:0 2px 0 6px;vertical-align:-3px;perspective:110px}
+.aff span{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background-size:var(--s) var(--s);background-repeat:no-repeat;backface-visibility:hidden}
+.aff .t{top:0;background-position:top;border-radius:22% 22% 0 0/44% 44% 0 0}
+.aff .b{bottom:0;background-position:bottom;border-radius:0 0 22% 22%/0 0 44% 44%}
+.aff .t.new,.aff .fb{background-image:url(../img/badge-ridima.webp)}
+.aff .b.old,.aff .ft{background-image:url(../img/badge-mojo.webp)}
+.aff .t.new,.aff .b.old{z-index:1}
+.aff .ft{z-index:2;transform-origin:bottom;animation:aff-fold .38s 1s cubic-bezier(.55,0,.9,.4) forwards !important}
+.aff .fb{z-index:2;transform-origin:top;transform:rotateX(90deg);animation:aff-drop .5s 1.38s cubic-bezier(.2,.9,.3,1.25) forwards !important}
+.aff .b.old{animation:aff-swap 0s 1.6s forwards !important}
+@keyframes aff-fold{to{transform:rotateX(-90deg);filter:brightness(.6)}}
+@keyframes aff-drop{from{transform:rotateX(90deg);filter:brightness(.7)}to{transform:rotateX(0);filter:none}}
+@keyframes aff-swap{to{background-image:url(../img/badge-ridima.webp)}}
 .handle:hover{color:var(--ink)}
 .eyebrow{margin-top:16px;font:700 13px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2)}
 .hero h1{font:800 clamp(38px,4.6vw,60px)/1.02 var(--display);letter-spacing:-.03em;margin-top:14px;max-width:12ch}
