@@ -1,16 +1,13 @@
-# Dolapo — portfolio (revamp)
+# Dolapo — UGC & Web3 portfolio
 
 Static site, no build step. Deploy the folder as is (Vercel, Netlify, GitHub Pages).
 
-- **Light mode** is a creator-profile layout with a video grid.
-- **Dark mode** is the cosmic studio: avatar in orbit, then a big player and a playlist.
-- Visitors first get whatever their device is set to; the moon/sun button switches, and the choice is remembered.
+## Adding videos
+Everything lives in `data/site.js`.
 
-## Editing
-Everything lives in `data/projects.js`: videos, services and strengths. Both layouts read from it.
+1. Put the vertical video in `assets/videos/` (9:16, ideally under 15 MB).
+2. Copy the example block in `videos`, fill in `tab`, `group`, `brand`, `title`, `note`, `src`.
+3. A group with no videos shows "Coming soon" phones; once it has one, the empty phones disappear.
 
-- **Add a video:** copy a project block, change `url`, `title`, `description`, `poster`, `duration`, `likes`, `date`.
-  The `poster` is the preview image. For X videos, open the post, right-click the video preview and copy its image address
-  (`https://pbs.twimg.com/amplify_video_thumb/...`), or put a frame in `assets/img/` and use that path.
-- **Videos play through X's own player** in a popup, because X blocks its video files from playing directly on other sites.
-  To play a video natively instead, put the `.mp4` in `assets/videos/` and add `video: "assets/videos/name.mp4"` to that project.
+Analytics screenshots go in `results` the same way (`img` + `caption`).
+Only put numbers on the site that Dolapo can show proof for.
