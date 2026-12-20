@@ -31,13 +31,18 @@ window.SITE = {
 
   // "If you hire me tomorrow" numbers. Only use numbers she can show proof for.
   stats: [
-    { value: "21+", label: "Episodes in her GenLayer explainer series" },
-    { value: "8", label: "Web3 & fintech brands worked with" },
-    { value: "6.2K", label: "Views on a single explainer" }
+    { value: "8.4M", label: "Impressions on X in the last year" },
+    { value: "1.7M", label: "Impressions in the last 3 months" },
+    { value: "5.1K", label: "Followers on X" },
+    { value: "21+", label: "Episodes in her GenLayer explainer series" }
   ],
 
   // Empty result slots for analytics screenshots. Add { img: "assets/img/x.png", caption: "..." }
-  results: [],
+  results: [
+    { img: "assets/img/x-analytics-1y.jpg", caption: "Last 12 months: 8.4M impressions, 100.8K likes" },
+    { img: "assets/img/x-analytics-3m.jpg", caption: "Last 3 months: 1.7M impressions, bookmarks up 309%" },
+    { img: "assets/img/x-analytics-2w.jpg", caption: "Last 2 weeks: impressions up 42%, every number up" }
+  ],
 
   brands: ["Ridima", "Cleva", "Spenda", "GenLayer", "Gloam", "SpoutFi", "WalletConnect", "Roxom"],
 
