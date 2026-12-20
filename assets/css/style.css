@@ -213,8 +213,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mail-text{font-weight:700;font-size:18px}
 .copy{min-height:44px;padding:0 6px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .socials{display:flex;gap:10px;flex-wrap:wrap}
-.socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
-.socials a:hover{background:var(--ink);color:#fff}
+.socials a{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;transition:background .2s,color .2s,transform .2s var(--ease)}
+.socials a:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.socials svg{width:22px;height:22px;fill:currentColor}
 
 /* footer */
 .foot{background:var(--ink);color:#fff;padding:8px 0;font-size:15px}
