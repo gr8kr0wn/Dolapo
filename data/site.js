@@ -46,6 +46,14 @@ window.SITE = {
 
   brands: ["Ridima", "Cleva", "Spenda", "GenLayer", "Gloam", "SpoutFi", "WalletConnect", "Roxom"],
 
+  // Brand logos: each brand's X handle. The deploy saves their current X profile picture
+  // into assets/logos/<handle>.jpg. A brand without a handle shows its name instead.
+  logos: {
+    Cleva: "clevabanking", Spenda: "MySpenda", GenLayer: "GenLayer", Gloam: "gloamtrade",
+    SpoutFi: "SpoutFi", WalletConnect: "WalletConnect", Roxom: "roxom", Original: "Oxdolapo"
+  },
+  logoFiles: { Ridima: "assets/img/badge-ridima.webp" },
+
   tabs: [
     { key: "ugc", label: "UGC" },
     { key: "web3", label: "Web3 & fintech" }

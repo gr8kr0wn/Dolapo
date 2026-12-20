@@ -24,12 +24,22 @@
   // tabs + video groups
   var tabsEl = $("[data-tabs]"), panelsEl = $("[data-panels]");
   var videos = S.videos || [];
+  function logoSrc(brand) {
+    var f = (S.logoFiles || {})[brand]; if (f) return { src: f, remote: "" };
+    var h = (S.logos || {})[brand];
+    return h ? { src: "assets/logos/" + h + ".jpg", remote: "https://unavatar.io/x/" + h } : null;
+  }
+  function logoDot(brand) {
+    var l = logoSrc(brand);
+    return '<span class="logo-dot' + (l ? " has-img" : "") + '" aria-hidden="true">' + esc(brand) +
+      (l ? '<img src="' + esc(l.src) + '"' + (l.remote ? ' data-remote="' + esc(l.remote) + '"' : "") + ' alt="" loading="lazy">' : "") + "</span>";
+  }
   function phoneCard(v, i) {
     var media = v.poster
       ? '<span class="fallback" aria-hidden="true">' + esc(v.brand) + '</span><img src="assets/posters/' + esc(v.id) + '.jpg" data-remote="' + esc(v.poster) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
       : v.src ? '<video src="' + esc(v.src) + '#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>' : "";
     return '<li class="phone reveal">' +
-      '<span class="logo-dot" aria-hidden="true">' + esc(v.brand) + "</span>" +
+      logoDot(v.brand) +
       '<div class="phone-frame"><button class="phone-btn" type="button" data-play="' + i + '" aria-label="Play ' + esc(v.brand + ": " + v.title) + '">' + media + playIcon + "</button>" +
       (v.duration ? '<span class="dur" aria-hidden="true">' + esc(v.duration) + "</span>" : "") + "</div>" +
       '<div class="phone-meta"><b>' + esc(v.title) + "</b>" + (v.note ? "<small>" + esc(v.note) + "</small>" : "") + "</div></li>";
@@ -73,17 +83,21 @@
     });
   }
 
-  // thumbnails: own copy first, then X's copy, then the brand tile
+  // brands
+  var br = $("[data-brands]");
+  if (br) br.innerHTML = (S.brands || []).map(function (b) {
+    var l = logoSrc(b);
+    return "<li>" + (l ? '<img src="' + esc(l.src) + '"' + (l.remote ? ' data-remote="' + esc(l.remote) + '"' : "") + ' alt="" width="28" height="28" loading="lazy">' : "") + esc(b) + "</li>";
+  }).join("");
+
+  // images (thumbnails, logos): own copy first, then X's copy, then the brand tile
   [].forEach.call(document.querySelectorAll("img[data-remote]"), function (img) {
     img.addEventListener("error", function () {
       var r = img.getAttribute("data-remote");
-      if (r && img.src.indexOf(r) === -1) img.src = r; else img.remove();
+      if (r && img.src.indexOf(r) === -1) { img.src = r; return; }
+      var p = img.parentNode; img.remove(); if (p && p.classList) p.classList.remove("has-img");
     });
   });
-
-  // brands
-  var br = $("[data-brands]");
-  if (br) br.innerHTML = (S.brands || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
 
   // results
   var rs = $("[data-results]");
