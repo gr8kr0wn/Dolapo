@@ -156,13 +156,17 @@
   function openPlayer(i, btn) {
     var v = videos[i]; if (!v) return;
     lastBtn = btn;
-    if (v.src) {
-      box.className = "player-box";
-      box.innerHTML = '<video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + " controls autoplay playsinline></video>";
-    } else if (tweetId(v.url)) {
+    function showX() {
+      if (!tweetId(v.url)) return false;
       box.className = "player-box is-x";
       box.innerHTML = '<iframe src="https://platform.twitter.com/embed/Tweet.html?id=' + tweetId(v.url) + '&dnt=true" title="' + esc(v.brand + ": " + v.title) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
-    } else return;
+      return true;
+    }
+    if (v.src) {
+      box.className = "player-box is-video";
+      box.innerHTML = '<video src="' + esc(v.src) + '" poster="assets/posters/' + esc(v.id) + '.jpg" controls autoplay playsinline></video>';
+      box.firstChild.addEventListener("error", function () { if (!showX()) box.innerHTML = ""; });
+    } else if (!showX()) return;
     plink.hidden = !v.url; if (v.url) plink.href = v.url;
     player.hidden = false; document.body.style.overflow = "hidden";
     $("[data-close]").focus();

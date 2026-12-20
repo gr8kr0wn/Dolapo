@@ -22,6 +22,22 @@ for (const v of videos) {
 }
 console.log(`Saved ${ok} of ${videos.length} thumbnails`);
 
+// videos: X's 720p MP4 for each post, saved to the video's `src` path
+fs.mkdirSync("assets/videos", { recursive: true });
+let vk = 0;
+for (const v of videos) {
+  if (!v.mp4 || !v.src || fs.existsSync(v.src)) continue;
+  try {
+    const res = await fetch(v.mp4, { signal: AbortSignal.timeout(120000) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    fs.writeFileSync(v.src, Buffer.from(await res.arrayBuffer()));
+    vk++;
+  } catch (e) {
+    console.warn(`Skipped video ${v.id}: ${e.message} (X's player is used instead)`);
+  }
+}
+console.log(`Saved ${vk} videos`);
+
 // brand logos: current X profile picture for each handle
 const logos = (ctx.window.SITE && ctx.window.SITE.logos) || {};
 fs.mkdirSync("assets/logos", { recursive: true });
