@@ -38,6 +38,29 @@ for (const v of videos) {
 }
 console.log(`Saved ${vk} videos`);
 
+// TikTok videos: fetch a fresh video link and cover for each `tiktok` id
+for (const v of videos) {
+  if (!v.tiktok) continue;
+  try {
+    const page = `https://www.tiktok.com/@dolapo.ugc/video/${v.tiktok}`;
+    const info = await (await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(page)}`, { signal: AbortSignal.timeout(30000) })).json();
+    const d = info && info.data;
+    if (!d || !d.play) throw new Error("no video link");
+    if (d.cover && !fs.existsSync(`assets/posters/${v.id}.jpg`)) {
+      const c = await fetch(d.cover); if (c.ok) fs.writeFileSync(`assets/posters/${v.id}.jpg`, Buffer.from(await c.arrayBuffer()));
+    }
+    if (v.src && !fs.existsSync(v.src)) {
+      const m = await fetch(d.play, { signal: AbortSignal.timeout(120000) });
+      if (!m.ok) throw new Error("HTTP " + m.status);
+      fs.writeFileSync(v.src, Buffer.from(await m.arrayBuffer()));
+      vk++;
+    }
+  } catch (e) {
+    console.warn(`Skipped TikTok ${v.id}: ${e.message} (TikTok's player is used instead)`);
+  }
+}
+console.log(`Saved ${vk} videos in total`);
+
 // brand logos: current X profile picture for each handle
 const logos = (ctx.window.SITE && ctx.window.SITE.logos) || {};
 fs.mkdirSync("assets/logos", { recursive: true });

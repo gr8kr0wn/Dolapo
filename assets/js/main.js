@@ -35,8 +35,8 @@
       (l ? '<img src="' + esc(l.src) + '"' + (l.remote ? ' data-remote="' + esc(l.remote) + '"' : "") + ' alt="" loading="lazy">' : "") + "</span>";
   }
   function phoneCard(v, i) {
-    var media = v.poster
-      ? '<span class="fallback" aria-hidden="true">' + esc(v.brand) + '</span><img src="assets/posters/' + esc(v.id) + '.jpg" data-remote="' + esc(v.poster) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+    var media = (v.poster || v.tiktok)
+      ? '<span class="fallback" aria-hidden="true">' + esc(v.brand) + '</span><img src="assets/posters/' + esc(v.id) + '.jpg" data-remote="' + esc(v.poster || "") + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
       : v.src ? '<video src="' + esc(v.src) + '#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>' : "";
     return '<li class="phone reveal">' +
       logoDot(v.brand) +
@@ -162,6 +162,11 @@
     var v = videos[i]; if (!v) return;
     lastBtn = btn;
     function showX() {
+      if (v.tiktok) {
+        box.className = "player-box is-x is-tiktok";
+        box.innerHTML = '<iframe src="https://www.tiktok.com/embed/v2/' + esc(v.tiktok) + '" title="' + esc(v.brand + ": " + v.title) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+        return true;
+      }
       if (!tweetId(v.url)) return false;
       box.className = "player-box is-x";
       box.innerHTML = '<iframe src="https://platform.twitter.com/embed/Tweet.html?id=' + tweetId(v.url) + '&dnt=true" title="' + esc(v.brand + ": " + v.title) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
@@ -172,7 +177,7 @@
       box.innerHTML = '<video src="' + esc(v.src) + '" poster="assets/posters/' + esc(v.id) + '.jpg" controls autoplay playsinline></video>';
       box.firstChild.addEventListener("error", function () { if (!showX()) box.innerHTML = ""; });
     } else if (!showX()) return;
-    plink.hidden = !v.url; if (v.url) plink.href = v.url;
+    plink.hidden = !v.url; if (v.url) { plink.href = v.url; plink.textContent = v.tiktok ? "Open on TikTok ↗" : "Open on X ↗"; }
     player.hidden = false; document.body.style.overflow = "hidden";
     $("[data-close]").focus();
   }
