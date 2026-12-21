@@ -94,6 +94,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-pic .face img{width:100%;height:100%;object-fit:cover;object-position:53% 30%;transform:translateY(16%) scale(1.6);transform-origin:53% 30%}
 .sticker{position:absolute;right:2%;bottom:8%;padding:10px 16px;border-radius:99px;background:var(--blue);color:#fff;font-weight:700;transform:rotate(6deg)}
 
+.hero-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px}
+.hero-mail{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.hero-contact .socials a{width:44px;height:44px}
+.hero-contact .socials svg{width:19px;height:19px}
+
 /* ticker */
 .ticker{background:var(--blue);color:#fff;overflow:hidden;padding:14px 0;border-block:3px solid var(--ink)}
 .ticker-track{display:flex;width:max-content;animation:tick 28s linear infinite}
@@ -118,6 +123,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--ink);color:#fff}
 .tab:not([aria-selected="true"]):hover{background:rgba(14,11,31,.07)}
 .group{margin-top:44px}
+[data-panels]:not(:has(.panel)){display:flex;flex-wrap:wrap;justify-content:center;gap:0 44px}
+[data-panels]:not(:has(.panel)) .group{flex:0 1 auto;min-width:0}
+[data-panels]:not(:has(.panel)) .pill-title{font-size:clamp(22px,2.2vw,28px);padding:10px 18px}
 .pill-title{display:block;padding:12px 20px;border-radius:99px;text-align:center;font:400 clamp(26px,3vw,36px)/1.1 var(--display);color:var(--blue);
   background:rgba(36,16,184,.12)}
 .phones{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 30px;margin-top:34px}
@@ -261,6 +269,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .stats span{font-size:13px}
   .phones{gap:28px 16px}
   .phone{width:calc(50% - 8px)}
+  [data-panels]:not(:has(.panel)) .group{flex-basis:100%}
   .logo-dot{width:52px;height:52px;left:-8px;top:-10px;font-size:10px}
   .process-list,.package-list{grid-template-columns:1fr}
   .result-grid>*{width:100%}
