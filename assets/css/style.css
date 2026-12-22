@@ -86,6 +86,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tape{display:inline-block;margin-top:26px;padding:12px 22px;background:var(--tape);font:700 22px/1 var(--script);color:var(--blue);
   transform:rotate(-3deg);box-shadow:0 6px 0 rgba(14,11,31,.12);
   background-image:linear-gradient(rgba(36,16,184,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(36,16,184,.12) 1px,transparent 1px);background-size:14px 14px}
+.niches{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:18px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.niches span+span::before{content:"·";margin:0 10px;color:var(--blue);font-weight:700}
 .lede{max-width:46ch;margin-top:22px;font-size:19px;color:var(--ink-2)}
 .lede em{font-style:normal;font-weight:700;color:var(--ink)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -187,6 +189,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .package-list li{padding:26px 22px;border-radius:var(--r);background:var(--blue);color:#fff}
 .package-list h3{font:400 30px/1.05 var(--display)}
 .package-list p{margin-top:10px;font-size:16px;color:rgba(255,255,255,.88)}
+.addons{margin-top:18px;font-size:16px;color:var(--ink-2);max-width:70ch}
 .fast{margin-top:18px;font:700 26px/1.2 var(--script);color:var(--blue)}
 .tools{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 .tools span{padding:6px 12px;border-radius:99px;border:1.5px solid var(--ink)}

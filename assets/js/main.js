@@ -118,6 +118,11 @@
     return '<li class="quote reveal"><p class="q">“' + esc(q.text) + '”</p><p class="by"><a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + esc(q.by) + "</a> " + esc(q.about) + "</p></li>";
   }).join("");
 
+  // niche line and package add-ons
+  var ni = $("[data-niches]");
+  if (ni && S.niches) ni.innerHTML = S.niches.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("");
+  var ad = $("[data-addons]"); if (ad) ad.textContent = S.addons || "";
+
   // packages
   var pk = $("[data-packages]");
   if (pk) pk.innerHTML = (S.packages || []).map(function (p) {
